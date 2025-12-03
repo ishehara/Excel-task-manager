@@ -109,7 +109,7 @@ elif 'Basic + BRA' not in df.columns:
 folder_path = os.path.dirname(file_path)
 filename = os.path.basename(file_path)
 name, ext = os.path.splitext(filename)
-output_file = os.path.join(folder_path, f"{name}_with_categories{ext}")
+output_file = os.path.join(folder_path, f"{name}_{ext}")
 
 # Save the updated file
 print(f"\nSaving updated file to: {output_file}")

@@ -39,8 +39,10 @@ for file in excel_files:
 print("\nMerging all files...")
 merged_df = pd.concat(dataframes, ignore_index=True)
 
-# Create output file path
-output_file = os.path.join(folder_path, "all_plants.xlsx")
+# Create output file path with previous month name
+from datetime import datetime, timedelta
+previous_month = (datetime.now().replace(day=1) - timedelta(days=1)).strftime('%B')
+output_file = os.path.join(folder_path, f"{previous_month}_payroll_analysis.xlsx")
 
 # Save merged data to new Excel file
 print(f"\nSaving merged data to: {output_file}")
@@ -49,7 +51,7 @@ merged_df.to_excel(output_file, index=False)
 print(f"\n✓ Success! Merged file created with:")
 print(f"  Total rows: {len(merged_df)}")
 print(f"  Total columns: {len(merged_df.columns)}")
-print(f"  File saved as: all_plants.xlsx")
+print(f"  File saved as: {os.path.basename(output_file)}")
 print(f"\nColumn names in merged file:")
 for col in merged_df.columns:
     print(f"  - {col}")
